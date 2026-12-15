@@ -561,7 +561,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
         <button class="ghost" id="btnManual">기록</button>
       </div>
 
-      <button class="alarm-link" id="alarmLink" type="button" aria-pressed="false">🔔 알람 소리 켜기</button>
+      <button class="alarm-link" id="alarmLink" type="button" aria-pressed="false">🔔 분유 시간 알람 켜기</button>
     </div>
 
     <div class="card">
@@ -1782,6 +1782,13 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
     return true;
   }
 
+  /* 첫 터치에서 오디오를 미리 열어 두면, 알람 시각에 소리가 막히지 않는다 */
+  function primeAudio() {
+    if (alarmOn) ensureAudio();
+  }
+  document.addEventListener('pointerdown', primeAudio, { once: true });
+  document.addEventListener('keydown', primeAudio, { once: true });
+
   function checkFeedAlarm(nx) {
     if (!alarmOn || !nx) return;
     if (Date.now() < nx.getTime()) return;
@@ -2059,7 +2066,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
           try { Notification.requestPermission(); } catch (e) { }
         }
         var nx = nextFeedTime();
-        toast(nx ? hhmm(nx) + ' 분유 시간에 소리로 알려드릴게요 🔔'
+        toast(nx ? hhmm(nx) + ' 분유 시간에 알려드릴게요 🔔 (이 화면을 켜 둔 동안 소리가 나요)'
                  : '수유를 기록하면 다음 분유 시간에 알려드려요 🔔');
       } else {
         toast('분유 시간 알람을 껐어요');
