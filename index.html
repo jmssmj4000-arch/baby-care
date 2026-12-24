@@ -375,6 +375,13 @@ main{max-width:980px;margin:0 auto;padding:14px 16px 8px;min-width:0;position:re
 .med .act .ghost{padding:7px 11px;font-size:12px}
 .med .cd{font-family:var(--mono);font-size:12px;color:var(--ink-2);flex:1;text-align:right}
 .med .cd.hot{color:var(--red);font-weight:700}
+.med .med-top .badge{flex:none;white-space:nowrap}
+.med.blocked{border-color:var(--red)}
+.med .meta + .pf{margin-top:4px}
+.med .pf{font-size:11.5px;color:var(--ink-3);line-height:1.45}
+.med .under-note{color:var(--apricot-d);font-weight:700}
+.med .warn-box{background:var(--red-soft);color:var(--ink-2);border-radius:12px;padding:10px 11px;font-size:11.5px;line-height:1.55;margin-top:8px}
+.med .warn-box b{color:var(--red)}
 
 /* ---------- growth chart ---------- */
 .chart-wrap{background:var(--card-2);border-radius:14px;padding:8px 4px 4px;margin-top:10px;min-width:0}
@@ -1330,8 +1337,8 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
   --------------------------------------------------------------- */
   var MEDS = [
     { id: 'acet', n: '아세트아미노펜', brand: '타이레놀 · 챔프 시럽(빨강) 32mg/ml', conc: 32, lo: 10, hi: 15, gap: 4, gapMax: 6, from: '생후 1개월부터', maxDay: 5 },
-    { id: 'ibu', n: '이부프로펜', brand: '부루펜 · 챔프 시럽(파랑) 20mg/ml', conc: 20, lo: 5, hi: 10, gap: 6, gapMax: 8, from: '생후 6개월부터', maxDay: 4 },
-    { id: 'dex', n: '덱시부프로펜', brand: '맥시부펜 시럽 12mg/ml', conc: 12, lo: 4.8, hi: 7.2, gap: 6, gapMax: 8, from: '생후 6개월부터', maxDay: 4 }
+    { id: 'ibu', n: '이부프로펜', brand: '부루펜 · 챔프 시럽(파랑) 20mg/ml', conc: 20, lo: 5, hi: 10, gap: 6, gapMax: 8, from: '생후 6개월부터', maxDay: 4, minMonths: 6 },
+    { id: 'dex', n: '덱시부프로펜', brand: '맥시부펜 시럽 12mg/ml', conc: 12, lo: 4.8, hi: 7.2, gap: 6, gapMax: 8, from: '생후 6개월부터', maxDay: 4, minMonths: 6 }
   ];
   var TEMP_PARTS = ['겨드랑이', '귀', '이마'];
 
@@ -1383,12 +1390,24 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 
   function renderMeds() {
     $('#medW').textContent = S.weight.toFixed(1) + 'kg 기준';
+    var a = ageInfo();
+    var under6 = a.ok && a.months < 6;
     var html = MEDS.map(function (m, i) {
+      var blocked = !!(m.minMonths && under6 && a.months < m.minMonths);
+      var ageCheck = !!(m.minMonths && !a.ok);
+      var metaLine = esc(m.brand) + ' · ' + esc(m.from) + ' · ' + m.gap + '~' + m.gapMax + '시간 간격 · 하루 최대 ' + m.maxDay + '회';
+      if (blocked) {
+        return '<div class="med blocked"><div class="med-top"><h4>' + esc(m.n) + '</h4>' +
+          '<span class="badge hot">생후 6개월 미만 복용 금지</span></div>' +
+          '<div class="meta">' + metaLine + '</div>' +
+          '<div class="warn-box"><b>생후 6개월 미만 복용 금지</b> · 생후 6개월 미만 아기에게는 권장되지 않습니다. 발열 시 소아과 진료를 먼저 받으세요.</div></div>';
+      }
       var lo = S.weight * m.lo / m.conc, hi = S.weight * m.hi / m.conc;
       var range = lo.toFixed(1) === hi.toFixed(1) ? lo.toFixed(1) : lo.toFixed(1) + '~' + hi.toFixed(1);
       return '<div class="med"><div class="med-top"><h4>' + esc(m.n) + '</h4>' +
         '<span class="dose">' + range + '<small style="font-size:11px">ml</small></span></div>' +
-        '<div class="meta">' + esc(m.brand) + ' · ' + esc(m.from) + ' · ' + m.gap + '~' + m.gapMax + '시간 간격 · 하루 최대 ' + m.maxDay + '회</div>' +
+        '<div class="meta">' + metaLine + '</div>' +
+        (ageCheck ? '<div class="pf under-note">생후 6개월부터 · 생년월일을 입력하면 개월 수를 확인해요</div>' : '') +
         '<div class="act"><button class="ghost" data-med="' + esc(m.id) + '">복용 기록</button>' +
         '<span class="cd" id="cd-' + esc(m.id) + '">&nbsp;</span></div></div>';
     }).join('');
@@ -2226,6 +2245,8 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
       if (!b) return;
       var m = MEDS.filter(function (x) { return x.id === b.dataset.med; })[0];
       if (!m) return;
+      var ageNow = ageInfo();
+      if (m.minMonths && ageNow.ok && ageNow.months < m.minMonths) return;
       var ml = S.weight * ((m.lo + m.hi) / 2) / m.conc;
       logs.med.push({ ms: Date.now(), t: hhmm(new Date()), id: m.id, n: m.n, ml: Math.round(ml * 10) / 10 });
       saveLog('med'); updateMedCountdowns();
