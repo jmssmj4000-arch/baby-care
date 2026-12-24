@@ -489,13 +489,13 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
   padding:6px 8px calc(6px + env(safe-area-inset-bottom));
 }
 .tabbar-in{
-  display:flex;gap:4px;overflow-x:auto;max-width:980px;margin:0 auto;min-width:0;
+  display:flex;gap:2px;overflow-x:auto;max-width:980px;margin:0 auto;min-width:0;
   -ms-overflow-style:none;scrollbar-width:none;
 }
 .tabbar-in::-webkit-scrollbar{display:none}
 .tbtn{
-  flex:1 0 auto;min-width:52px;display:flex;flex-direction:column;align-items:center;gap:1px;
-  padding:6px 5px;border-radius:12px;color:var(--ink-3);transition:.15s;
+  flex:1 1 0;min-width:44px;display:flex;flex-direction:column;align-items:center;gap:1px;
+  padding:6px 3px;border-radius:12px;color:var(--ink-3);transition:.15s;
 }
 .tbtn .ti{font-size:18px;line-height:1.15}
 .tbtn .tt{font-size:10.5px;font-weight:700;white-space:nowrap;letter-spacing:-.2px}
@@ -796,6 +796,13 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
       <p class="note">한 번에 한 가지씩, 3~5일 간격으로 새 재료를 넣어 보세요. 두드러기·구토·설사가 있으면 그 재료를 멈추고 <b>주의/반응</b>으로 바꿔 두세요(앱을 다시 누르면 상태가 바뀝니다).</p>
     </div>
 
+  </div>
+</section>
+
+<!-- ================= TAB 6 ================= -->
+<section class="tab" id="tab-support">
+  <div class="stack">
+
     <div class="card tape">
       <div class="card-head"><span class="ico">🏛️</span><h2>2026 육아지원금 계산</h2></div>
       <div class="row-label">출생 순위</div>
@@ -816,7 +823,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
   </div>
 </section>
 
-<!-- ================= TAB 6 ================= -->
+<!-- ================= TAB 7 ================= -->
 <section class="tab" id="tab-sound">
   <div class="stack">
 
@@ -965,6 +972,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
     { id: 'temp', i: '🌡️', t: '체온' },
     { id: 'growth', i: '📈', t: '성장' },
     { id: 'food', i: '🥣', t: '이유식' },
+    { id: 'support', i: '🏛️', t: '지원금' },
     { id: 'sound', i: '🎵', t: '자장가' }
   ];
   function buildTabs() {
@@ -1896,7 +1904,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
     var reg = regionOf(S.region);
     var first = oi === 0 ? 2000000 : 3000000;
     var parent = 12 * 1000000 + 12 * 500000;
-    var child = 108 * reg.allow;
+    var child = 156 * reg.allow;
     var local = reg.local[Math.min(oi, 2)];
     var aftercare = reg.aftercare;
     var total = first + parent + child + local + aftercare;
@@ -1904,7 +1912,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
     var rows = [
       { n: '첫만남이용권', s: '출생아 1명당 1회 · 국민행복카드 바우처 (2년 내 사용)', v: first },
       { n: '부모급여', s: '0세 월 100만 × 12 + 1세 월 50만 × 12', v: parent },
-      { n: '아동수당', s: '2026년 만 9세 미만 108개월 × 월 ' + (reg.allow / 10000) + '만원 (' + reg.n + ')', v: child },
+      { n: '아동수당', s: '2026년 3월 개정 아동수당법 반영 · 2017년 이후 출생아 156개월(만 13세 미만) × 월 ' + (reg.allow / 10000) + '만원 (' + reg.n + ')', v: child },
       { n: '지자체 출산지원금', s: reg.n + ' · ' + ORDERS[oi].n + ' 기준 (참고 예시 금액)', v: local }
     ];
     if (aftercare) rows.push({ n: '경기도 산후조리비', s: '출산가정 지원 (수원시 해당)', v: aftercare });
@@ -1915,9 +1923,9 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
     }).join('');
     $('#subsTotal').innerHTML = won(total) + '<small>원</small>';
     $('#subsNote').innerHTML = '전국 공통 금액은 보건복지부·복지로·정부24의 <b>2026년 기준</b>이에요. ' +
-      '<br>① <b>아동수당</b>은 2026년 <b>만 9세 미만(108개월)</b> 기준이라 위 합계도 108개월로 계산했어요. 2030년까지 매년 1세씩 단계적으로 확대되므로, 앞으로 태어난 아이는 확대 시점에 따라 총 지급 개월 수가 더 늘어날 수 있어요. ' +
+      '<br>① <b>아동수당</b>은 <b>2026년 3월 개정 아동수당법 반영</b> — 2030년까지 만 13세 미만으로 매년 1세씩 확대(2026년 만 9세 → 2027년 만 10세 → 2028년 만 11세 → 2029년 만 12세 → 2030년 만 13세 미만)되어, 2017년 이후 출생아(2026년생 신생아 포함)는 끊김 없이 <b>만 13세 미만(156개월)까지 전액 지급</b>돼요. 위 합계도 156개월로 계산했어요. 참고로 2026년 당해 제도 기준은 만 9세 미만(108개월)이에요. ' +
       '<br>② <b>어린이집을 이용하면 부모급여는 차액만</b> 지급돼요(0세 월 41.6만 원, 1세는 차액 없음). ' +
-      '<br>③ <b>인구감소지역</b>은 아동수당이 더 지급돼요 — 우대지역 월 11만 원, 특별지역 월 12만 원이며, 지역사랑상품권으로 받으면 1만 원이 추가돼요(최대 13만 원). 비수도권은 월 10.5만 원이에요. ' +
+      '<br>③ <b>인구감소지역</b>은 아동수당이 더 지급돼요 — 우대지역 월 11만 원, 특별지역 월 12만 원이며, 인구감소지역에서 지역사랑상품권으로 받기로 선택하면 월 1만 원이 추가돼요(최대 13만 원). 비수도권은 월 10.5만 원이에요. ' +
       '<br><b>지자체 출산지원금 ' + won(local) + '원은 참고 예시</b>이고, 실제 금액·지급 방식(현금/지역화폐)은 ' + esc(reg.n) + ' 조례와 연도에 따라 달라요. ' +
       '신청 전에 <b>정부24 행복출산</b>과 지자체 홈페이지에서 꼭 확인하세요.';
   }
