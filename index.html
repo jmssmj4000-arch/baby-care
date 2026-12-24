@@ -546,7 +546,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
           <input type="number" id="inHeight" step="0.1" min="30" max="130" inputmode="decimal" value="62.0">
         </div>
       </div>
-      <p class="drawer-note">체중이 바뀌면 <b>분유 목표량(체중 × 150ml)</b>, <b>해열제 용량</b>, <b>기저귀 단계</b>, <b>성장 백분위</b>가 한꺼번에 다시 계산돼요.</p>
+      <p class="drawer-note">체중이 바뀌면 <b>분유 목표량(체중 × 150ml, 하루 1,000ml 상한)</b>, <b>해열제 용량</b>, <b>기저귀 단계</b>, <b>성장 백분위</b>가 한꺼번에 다시 계산돼요.</p>
     </div>
   </div>
 </header>
@@ -717,6 +717,8 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
       <button class="primary" id="btnTemp" style="margin-top:14px">🌡️ 이 체온 기록하기</button>
       <div class="note" id="feverWarn" style="display:none;background:var(--red-soft);color:var(--red);font-weight:600"></div>
       <div class="logs" id="tempLogs"></div>
+      <p class="note" id="tempPartNote"></p>
+      <p class="note">생후 <b>4개월 미만</b> 38.0°C 이상은 해열제 전에 진료, <b>3~6개월</b> 38.3°C 이상·<b>6개월 이상</b> 39.4°C 이상은 소아과에 연락하세요. <b>40°C 이상</b>은 바로 진료가 필요해요. 생후 6개월 미만은 귀 체온계보다 겨드랑이 체온이 정확해요.</p>
     </div>
 
     <div class="card">
@@ -724,7 +726,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
       <div id="medList"></div>
       <p class="note" id="medNote"></p>
       <div class="note" style="background:var(--red-soft);color:var(--ink-2)">
-        <b>꼭 확인하세요</b> · 생후 <b>3개월 미만</b> 아기가 38°C 이상이면 해열제를 먹이기 전에 <b>바로 진료</b>를 받으세요. 아래 용량은 체중 기준 일반 기준이며, 제품 농도(ml당 mg)와 처방은 소아과에서 확인하는 게 가장 정확합니다.
+        <b>꼭 확인하세요</b> · 생후 <b>4개월 미만</b> 아기가 38.0°C 이상이면 해열제를 먹기 전에 <b>바로 진료</b>를 받으세요. 3~6개월은 38.3°C 이상, 6개월 이상은 39.4°C 이상일 때 소아과에 연락하세요. 아래 용량은 체중 기준 일반 기준이며, 제품 농도(ml당 mg)와 처방은 소아과에서 확인하는 게 가장 정확합니다.
       </div>
     </div>
 
@@ -762,14 +764,14 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
         <span><i style="background:var(--apricot)"></i>우리 아기</span>
       </div>
       <div class="logs" id="growLogs"></div>
-      <p class="note">질병관리청(WHO 표준) 0~24개월 성장도표의 3·50·97백분위 값을 월 단위로 옮겨 그린 곡선이에요. 값은 반올림한 근사치라 공식 도표와 1~2% 안에서 차이날 수 있어요. 한 번의 수치보다 <b>곡선을 따라가는 흐름</b>이 중요합니다.</p>
+      <p class="note">질병관리청(WHO 표준) 0~24개월 성장도표예요. 백분위는 WHO 확장 LMS 표(0~30일 일별, 7개월까지 주별, 이후 월별)로 계산하고, 3·50·97백분위 곡선은 월별 값으로 그려요. 한 번의 수치보다 <b>곡선을 따라가는 흐름</b>이 중요합니다.</p>
     </div>
 
     <div class="card">
       <div class="card-head"><span class="ico">💉</span><h2>예방접종 · 건강검진</h2><span class="hint" id="vacProg">0 / 0</span></div>
       <div class="bar" id="vacBar"><i style="width:0%"></i></div>
       <div id="vacList"></div>
-      <p class="note">2026년 표준 예방접종 일정(질병관리청)을 기준으로 정리했어요. 접종 시기·횟수는 아이 상태와 백신 종류에 따라 달라질 수 있으니 예방접종도우미(nip.kdca.go.kr)나 보건소 안내를 함께 확인하세요.</p>
+      <p class="note">2026년 표준 예방접종 일정(질병관리청)을 기준으로 정리했어요. 로타바이러스는 1차를 생후 14주 6일까지, 마지막 접종을 생후 8개월 0일까지 마쳐야 해요. 일본뇌염은 불활성화 백신(1~3차)과 생백신(1~2차) 일정이 달라요. 접종 시기·횟수는 아이 상태와 백신 종류에 따라 달라질 수 있으니 예방접종도우미(nip.kdca.go.kr)나 보건소 안내를 함께 확인하세요.</p>
     </div>
 
   </div>
@@ -778,6 +780,8 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 <!-- ================= TAB 5 ================= -->
 <section class="tab" id="tab-food">
   <div class="stack">
+
+    <div class="note" style="background:var(--red-soft);color:var(--ink-2)"><b>꼭 지켜 주세요</b> · <b>꿀은 12개월 미만 금지</b>(영아 보툴리누스증 위험). 두드러기·얼굴 부기·구토·<b>호흡 곤란</b>이 나타나면 바로 먹이기를 멈추고 <b>119/응급실</b>에 연락하세요.</div>
 
     <div class="card">
       <div class="card-head"><span class="ico">🥣</span><h2>이유식 단계</h2><span class="hint" id="foodStageHint">—</span></div>
@@ -1078,15 +1082,21 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
   function renderMonthInfo() {
     var m = MONTH_FEED[S.monthPick] || MONTH_FEED[0];
     var a = ageInfo();
-    var daily = S.weight * 150;
+    var rawDaily = S.weight * 150;
+    var capMl = 1000;
+    var capped = rawDaily > capMl;
+    var daily = Math.min(rawDaily, capMl);
     var per = daily / m.times;
     $('#monthInfo').innerHTML =
       '<div class="mg"><div class="k">1회 수유량</div><div class="v">' + m.ml + '<small>ml</small></div></div>' +
       '<div class="mg"><div class="k">수유 간격</div><div class="v" style="font-size:13px">' + m.gap + '</div></div>' +
       '<div class="mg"><div class="k">하루 횟수</div><div class="v">' + m.times + '<small>회</small></div></div>' +
-      '<div class="mg"><div class="k">체중 기준 1회</div><div class="v">' + Math.round(per / 5) * 5 + '<small>ml</small></div></div>';
-    $('#weightTarget').innerHTML = '<b>' + S.weight.toFixed(1) + 'kg × 150ml = ' + won(daily) + 'ml</b>가 하루 목표예요. ' +
+      '<div class="mg"><div class="k">체중 기준 1회</div><div class="v">' + Math.round(per / 5) * 5 + '<small>ml</small>' + (capped ? ' · 하루 1,000ml 상한' : '') + '</div></div>';
+    $('#weightTarget').innerHTML = (capped
+      ? '<b>' + S.weight.toFixed(1) + 'kg × 150ml = ' + won(rawDaily) + 'ml</b> — 하루 상한(1,000ml)을 넘어서 <b>1,000ml</b>로 맞췄어요. '
+      : '<b>' + S.weight.toFixed(1) + 'kg × 150ml = ' + won(daily) + 'ml</b>가 하루 목표예요. ') +
       m.times + '회로 나누면 1회 약 <b>' + Math.round(per / 5) * 5 + 'ml</b>. ' +
+      '보통 하루 <b>1,000ml(약 32 fl oz)</b>을 넘기지 않아요. 6개월 이후에는 이유식이 늘면서 분유량이 줄어들 수 있고, 12개월 이후에는 우유·분유를 하루 <b>500ml 이내</b>로 주세요. ' +
       (a.ok ? '지금 <b>생후 ' + a.months + '개월</b>이니 위 표의 ' + m.l + ' 기준과 함께 보세요.' : '생년월일을 넣으면 지금 개월수 기준으로 맞춰 드려요.');
   }
 
@@ -1336,11 +1346,24 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
      TAB 3 — temperature & medicine
   --------------------------------------------------------------- */
   var MEDS = [
-    { id: 'acet', n: '아세트아미노펜', brand: '타이레놀 · 챔프 시럽(빨강) 32mg/ml', conc: 32, lo: 10, hi: 15, gap: 4, gapMax: 6, from: '생후 1개월부터', maxDay: 5 },
-    { id: 'ibu', n: '이부프로펜', brand: '부루펜 · 챔프 시럽(파랑) 20mg/ml', conc: 20, lo: 5, hi: 10, gap: 6, gapMax: 8, from: '생후 6개월부터', maxDay: 4, minMonths: 6 },
-    { id: 'dex', n: '덱시부프로펜', brand: '맥시부펜 시럽 12mg/ml', conc: 12, lo: 4.8, hi: 7.2, gap: 6, gapMax: 8, from: '생후 6개월부터', maxDay: 4, minMonths: 6 }
+    { id: 'acet', n: '아세트아미노펜', cls: 'acet', brand: '타이레놀 · 챔프 시럽(빨강) 32mg/ml', conc: 32, lo: 10, hi: 15, gap: 4, gapMax: 6, from: '생후 4개월부터', maxDay: 5, minMonths: 4, maxSingleMg: 1000,
+      blockBadge: '생후 4개월 미만 진료 먼저', blockMsg: '생후 4개월 미만 아기에게는 아세트아미노펜을 먹이기 전에 소아과 진료를 먼저 받으세요.' },
+    { id: 'ibu', n: '이부프로펜', cls: 'nsaid', brand: '부루펜 · 챔프 시럽(파랑) 20mg/ml', conc: 20, lo: 5, hi: 10, gap: 6, gapMax: 8, from: '생후 6개월부터', maxDay: 4, minMonths: 6,
+      blockBadge: '생후 6개월 미만 복용 금지', blockMsg: '생후 6개월 미만 아기에게는 권장되지 않습니다. 발열 시 소아과 진료를 먼저 받으세요.' },
+    { id: 'dex', n: '덱시부프로펜', cls: 'nsaid', brand: '맥시부펜 시럽 12mg/ml', conc: 12, lo: 5, hi: 7, gap: 6, gapMax: 8, from: '생후 6개월부터', maxDay: 4, minMonths: 6,
+      blockBadge: '생후 6개월 미만 복용 금지', blockMsg: '생후 6개월 미만 아기에게는 권장되지 않습니다. 발열 시 소아과 진료를 먼저 받으세요.' }
   ];
   var TEMP_PARTS = ['겨드랑이', '귀', '이마'];
+
+  /* 측정 부위 안내: 겨드랑이는 직장보다 약 0.5°C 낮음 */
+  function tempPartNote(part, a) {
+    var note;
+    if (part === '겨드랑이') note = '<b>겨드랑이 체온</b>은 직장 체온보다 약 <b>0.5°C 낮아요</b> — 겨드랑이 약 37.5°C가 직장 38.0°C(발열 기준)에 해당합니다. 0.5°C 정도 더한 값으로 비교해 보세요.';
+    else if (part === '귀') note = '<b>귀 체온계</b>는 측정법·귀지 등에 따라 차이가 커요. 높게 나오면 겨드랑이나 직장 체온으로 한 번 더 확인하세요.';
+    else note = '<b>이마 체온계</b>는 피부 온도·측정법에 따라 차이가 커요. 높게 나오면 한 번 더 확인하세요.';
+    if (a.ok && a.months < 6) note += ' <b>생후 6개월 미만은 귀·이마 체온계가 정확하지 않아요 — 겨드랑이 체온으로 재 주세요.</b>';
+    return note;
+  }
 
   function tempStatus(t) {
     if (t >= 38.0) return { k: 'hot', n: '발열', m: '해열제를 고려하고 상태를 지켜보세요' };
@@ -1358,11 +1381,23 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
       return '<button class="chip sm' + (p === S.tempPart ? ' on' : '') + '" data-part="' + p + '">' + p + '</button>';
     }).join('');
     var a = ageInfo();
+    var pn = $('#tempPartNote');
+    if (pn) pn.innerHTML = tempPartNote(S.tempPart, a);
     var warn = $('#feverWarn');
     if (warn) {
-      var show = a.ok && a.months < 3 && S.temp >= 38.0;
-      warn.style.display = show ? 'block' : 'none';
-      if (show) warn.innerHTML = '<b>생후 ' + a.months + '개월 미만 · 38°C 이상</b> — 해열제를 먹이기 전에 지금 바로 소아과 진료를 받으세요.';
+      var msg = '';
+      if (S.temp >= 40) msg = '<b>' + S.temp.toFixed(1) + '°C 고열</b> — 지금 바로 진료(응급실·소아과)를 받으세요.';
+      if (a.ok) {
+        if (a.months < 4 && S.temp >= 38.0) {
+          msg = '<b>생후 4개월 미만 · 38.0°C 이상</b> — 해열제를 먹이기 전에 지금 바로 소아과 진료를 받으세요.';
+        } else if (!msg && a.months < 6 && S.temp >= 38.3) {
+          msg = '<b>' + S.temp.toFixed(1) + '°C · 생후 3~6개월</b> — 38.3°C 이상이니 오늘 소아과에 연락하세요.';
+        } else if (!msg && a.months >= 6 && S.temp >= 39.4) {
+          msg = '<b>' + S.temp.toFixed(1) + '°C · 39.4°C 이상</b> — 소아과에 연락하세요.';
+        }
+      }
+      warn.style.display = msg ? 'block' : 'none';
+      if (msg) warn.innerHTML = msg;
     }
     var arr = logs.temp.slice().sort(function (x, y) { return x.ms - y.ms; });
     $('#tempWhen').textContent = arr.length ? '마지막 ' + arr[arr.length - 1].t : '기록 없음';
@@ -1391,30 +1426,40 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
   function renderMeds() {
     $('#medW').textContent = S.weight.toFixed(1) + 'kg 기준';
     var a = ageInfo();
-    var under6 = a.ok && a.months < 6;
+    var wRaw = S.weight;
+    var wOut = !(wRaw >= 1 && wRaw <= 25);
+    var wKg = Math.max(1, Math.min(25, (isFinite(wRaw) && wRaw > 0) ? wRaw : 1));
+    var wWarn = '';
+    if (wOut) wWarn = '<div class="note" style="background:var(--red-soft);color:var(--ink-2)"><b>체중을 확인하세요</b> · 용량은 1~25kg 기준이에요. 지금은 <b>' + wKg.toFixed(1) + 'kg</b> 기준으로 보여 드려요. 체중은 kg으로 넣어 주세요(1kg = 2.2lb) 그리고 약사·의사에게 확인하세요.</div>';
+    else if (a.ok && a.months <= 24 && wRaw > 20) wWarn = '<div class="note" style="background:var(--red-soft);color:var(--ink-2)"><b>나이에 비해 이례적인 체중</b> · 24개월 이하에서 20kg을 넘는 경우는 드물어요. 체중을 lb로 잘못 넣지 않았는지 확인하고 소아과에 문의하세요.</div>';
     var html = MEDS.map(function (m, i) {
-      var blocked = !!(m.minMonths && under6 && a.months < m.minMonths);
+      var blocked = !!(m.minMonths && a.ok && a.months < m.minMonths);
       var ageCheck = !!(m.minMonths && !a.ok);
       var metaLine = esc(m.brand) + ' · ' + esc(m.from) + ' · ' + m.gap + '~' + m.gapMax + '시간 간격 · 하루 최대 ' + m.maxDay + '회';
       if (blocked) {
         return '<div class="med blocked"><div class="med-top"><h4>' + esc(m.n) + '</h4>' +
-          '<span class="badge hot">생후 6개월 미만 복용 금지</span></div>' +
+          '<span class="badge hot">' + esc(m.blockBadge) + '</span></div>' +
           '<div class="meta">' + metaLine + '</div>' +
-          '<div class="warn-box"><b>생후 6개월 미만 복용 금지</b> · 생후 6개월 미만 아기에게는 권장되지 않습니다. 발열 시 소아과 진료를 먼저 받으세요.</div></div>';
+          '<div class="warn-box"><b>' + esc(m.blockBadge) + '</b> · ' + esc(m.blockMsg) + '</div></div>';
       }
-      var lo = S.weight * m.lo / m.conc, hi = S.weight * m.hi / m.conc;
+      var hiMg = wKg * m.hi;
+      var capped = false;
+      if (m.maxSingleMg && hiMg > m.maxSingleMg) { hiMg = m.maxSingleMg; capped = true; }
+      var lo = wKg * m.lo / m.conc, hi = hiMg / m.conc;
       var range = lo.toFixed(1) === hi.toFixed(1) ? lo.toFixed(1) : lo.toFixed(1) + '~' + hi.toFixed(1);
       return '<div class="med"><div class="med-top"><h4>' + esc(m.n) + '</h4>' +
         '<span class="dose">' + range + '<small style="font-size:11px">ml</small></span></div>' +
         '<div class="meta">' + metaLine + '</div>' +
-        (ageCheck ? '<div class="pf under-note">생후 6개월부터 · 생년월일을 입력하면 개월 수를 확인해요</div>' : '') +
+        (ageCheck ? '<div class="pf under-note">생후 ' + m.minMonths + '개월부터 · 생년월일을 입력하면 개월 수를 확인해요</div>' : '') +
+        (capped ? '<div class="pf under-note">1회 최대 ' + m.maxSingleMg + 'mg으로 상한을 적용했어요 — 의사·약사에게 확인하세요.</div>' : '') +
         '<div class="act"><button class="ghost" data-med="' + esc(m.id) + '">복용 기록</button>' +
         '<span class="cd" id="cd-' + esc(m.id) + '">&nbsp;</span></div></div>';
     }).join('');
+    html = wWarn + html;
     html += '<div id="crossInfo" class="note" style="margin-top:4px"></div>';
     $('#medList').innerHTML = html;
-    $('#medNote').innerHTML = '체중 <b>' + S.weight.toFixed(1) + 'kg</b> 기준 계산이에요. ' +
-      '아세트아미노펜은 1회 10~15mg/kg, 이부프로펜 5~10mg/kg, 덱시부프로펜 4.8~7.2mg/kg으로 계산했습니다.';
+    $('#medNote').innerHTML = '체중 <b>' + wKg.toFixed(1) + 'kg</b> 기준 계산이에요. ' +
+      '아세트아미노펜은 1회 10~15mg/kg(1회 최대 1,000mg), 이부프로펜 5~10mg/kg, 덱시부프로펜 5~7mg/kg으로 계산했습니다.';
     updateMedCountdowns();
   }
 
@@ -1439,14 +1484,21 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
     var ci = $('#crossInfo');
     if (ci) {
       var lastAny = medLastAny();
+      var lastCls = '';
+      if (lastAny) {
+        for (var mi = 0; mi < MEDS.length; mi++) { if (MEDS[mi].id === lastAny.id) lastCls = MEDS[mi].cls; }
+      }
       if (!lastAny) {
-        ci.innerHTML = '다른 성분으로 <b>교차 복용</b>은 마지막 복용 후 2~3시간 뒤가 안전해요.';
+        ci.innerHTML = '아세트아미노펜과 이부프로펜(또는 덱시부프로펜)은 마지막 복용 후 <b>2~3시간 간격</b>으로 교차 복용할 수 있어요. <b>이부프로펜과 덱시부프로펜은 같은 계열이라 교차 복용 금지</b>예요.';
       } else {
         var okAt = lastAny.ms + 2 * 3600000;
         var d = okAt - Date.now();
-        ci.innerHTML = d > 0
-          ? '마지막 복용 <b>' + lastAny.t + ' (' + esc(lastAny.n) + ')</b> · 다른 성분 교차 복용은 <b>' + hhmm(new Date(okAt)) + '</b> 이후에'
-          : '마지막 복용 <b>' + lastAny.t + ' (' + esc(lastAny.n) + ')</b> · 지금 <b>다른 성분으로 교차 복용 가능</b>';
+        var after = d > 0 ? '<b>' + hhmm(new Date(okAt)) + '</b> 이후에' : '지금';
+        if (lastCls === 'nsaid') {
+          ci.innerHTML = '<b>같은 계열(이부프로펜·덱시부프로펜)은 교차 복용 금지</b> — 마지막 복용 <b>' + lastAny.t + ' (' + esc(lastAny.n) + ')</b>. 아세트아미노펜과는 2~3시간 간격으로 교차 복용할 수 있어요 (' + after + ' 가능).';
+        } else {
+          ci.innerHTML = '마지막 복용 <b>' + lastAny.t + ' (' + esc(lastAny.n) + ')</b> · 이부프로펜·덱시부프로펜(같은 계열)과는 2~3시간 간격으로 교차 복용할 수 있어요 (' + after + ' 가능). 이부프로펜과 덱시부프로펜끼리는 번갈아 복용하지 마세요.';
+        }
       }
     }
   }
@@ -1481,11 +1533,98 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
     }
   };
 
-  function interp(arr, ageM) {
-    var a = Math.max(0, Math.min(24, ageM));
-    var i = Math.floor(a), f = a - i;
-    if (i >= 24) return arr[24];
-    return arr[i] + (arr[i + 1] - arr[i]) * f;
+  /* WHO Child Growth Standards expanded LMS (official day tables).
+     Knots: days 0-30 daily, 35-210 every 7 days, then monthly (7-24 mo, WHO month = 30.4375 days).
+     z = ((v/M)^L - 1) / (L*S); percentile = 50 * (1 + erf(z/sqrt 2)). */
+  var LMS_DAYS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 35, 42, 49, 56, 63, 70, 77, 84, 91, 98, 105, 112, 119, 126, 133, 140, 147, 154, 161, 168, 175, 182, 189, 196, 203, 210, 213, 244, 274, 304, 335, 365, 396, 426, 457, 487, 517, 548, 578, 609, 639, 670, 700, 730];
+  var LMS = {
+    male: {
+      w: {
+        L: [0.3487, 0.3127, 0.3029, 0.2959, 0.2903, 0.2855, 0.2813, 0.2776, 0.2742, 0.2711, 0.2681, 0.2654, 0.2628, 0.2604, 0.2581, 0.2558, 0.2537, 0.2517,
+      0.2497, 0.2478, 0.246, 0.2442, 0.2425, 0.2408, 0.2392, 0.2376, 0.2361, 0.2346, 0.2331, 0.2317, 0.2303, 0.2237, 0.2155, 0.2081, 0.2014, 0.1952,
+      0.1894, 0.184, 0.1789, 0.174, 0.1694, 0.1651, 0.1609, 0.1568, 0.1529, 0.1492, 0.1456, 0.1421, 0.1387, 0.1354, 0.1322, 0.129, 0.126, 0.123,
+      0.1201, 0.1173, 0.1145, 0.1134, 0.1019, 0.0917, 0.0821, 0.0729, 0.0645, 0.0563, 0.0487, 0.0412, 0.0343, 0.0276, 0.021, 0.0149, 0.0087, 0.0029,
+      -0.0029, -0.0083, -0.0136],
+        M: [3.3464, 3.3174, 3.337, 3.3627, 3.3915, 3.4223, 3.4545, 3.4879, 3.5222, 3.5576, 3.5941, 3.6319, 3.671, 3.7113, 3.7529, 3.7956, 3.8389, 3.8828,
+      3.927, 3.9714, 4.0158, 4.0603, 4.1046, 4.1489, 4.193, 4.2369, 4.2806, 4.324, 4.3671, 4.41, 4.4525, 4.659, 4.9303, 5.1817, 5.4149, 5.6319,
+      5.8346, 6.0242, 6.2019, 6.369, 6.5265, 6.6755, 6.8168, 6.9513, 7.0794, 7.2018, 7.3187, 7.4307, 7.5379, 7.6406, 7.7394, 7.8344, 7.926, 8.0145,
+      8.1, 8.1826, 8.2627, 8.2963, 8.62, 8.9019, 9.1618, 9.4136, 9.646, 9.8772, 10.0944, 10.3139, 10.5228, 10.7289, 10.9393, 11.1409, 11.3478, 11.5474,
+      11.7528, 11.951, 12.1482],
+        S: [0.14602, 0.14693, 0.14676, 0.14647, 0.14611, 0.14571, 0.14528, 0.14483, 0.14436, 0.14388, 0.14339, 0.1429, 0.14241, 0.14192, 0.14142, 0.14093, 0.14044, 0.13996,
+      0.13948, 0.139, 0.13853, 0.13807, 0.13761, 0.13715, 0.1367, 0.13626, 0.13582, 0.13539, 0.13497, 0.13455, 0.13413, 0.13215, 0.1296, 0.12729, 0.1252, 0.1233,
+      0.12157, 0.12001, 0.1186, 0.11732, 0.11618, 0.11516, 0.11425, 0.11345, 0.11274, 0.11212, 0.11158, 0.11111, 0.1107, 0.11035, 0.11005, 0.1098, 0.10959, 0.10942,
+      0.10927, 0.10915, 0.10906, 0.10902, 0.10882, 0.10881, 0.1089, 0.10906, 0.10925, 0.10949, 0.10976, 0.11008, 0.11041, 0.11078, 0.1112, 0.11163, 0.11212, 0.11261,
+      0.11315, 0.11369, 0.11425]
+      },
+      h: {
+        L: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+      1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+      1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+      1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+      1, 1, 1],
+        M: [49.8842, 50.0601, 50.2359, 50.4118, 50.5876, 50.7635, 50.9393, 51.1152, 51.291, 51.4669, 51.6427, 51.8186, 51.9944, 52.1702, 52.3461, 52.4978, 52.6488, 52.799,
+      52.9483, 53.0967, 53.2441, 53.3905, 53.536, 53.6805, 53.8239, 53.9664, 54.1079, 54.2485, 54.3881, 54.5268, 54.6645, 55.3374, 56.2357, 57.0851, 57.8889, 58.6536,
+      59.3872, 60.0894, 60.7605, 61.4013, 62.013, 62.5966, 63.1533, 63.6842, 64.1906, 64.6744, 65.138, 65.5834, 66.0121, 66.4256, 66.8254, 67.2132, 67.5904, 67.9583,
+      68.3177, 68.6698, 69.0152, 69.1615, 70.6224, 71.9714, 73.2653, 74.5464, 75.7391, 76.9304, 78.0451, 79.1613, 80.2113, 81.234, 82.2628, 83.2318, 84.2074, 85.1291,
+      86.0589, 86.9392, 87.8018],
+        S: [0.03795, 0.03785, 0.03775, 0.03764, 0.03754, 0.03744, 0.03734, 0.03723, 0.03713, 0.03703, 0.03693, 0.03682, 0.03672, 0.03662, 0.03652, 0.03645, 0.03639, 0.03633,
+      0.03627, 0.03621, 0.03615, 0.03609, 0.03603, 0.03597, 0.03592, 0.03586, 0.03581, 0.03575, 0.0357, 0.03565, 0.03559, 0.03534, 0.03501, 0.0347, 0.03442, 0.03416,
+      0.03392, 0.03369, 0.03348, 0.03329, 0.03311, 0.03294, 0.03278, 0.03263, 0.03249, 0.03236, 0.03223, 0.03212, 0.03201, 0.03191, 0.03182, 0.03174, 0.03166, 0.03159,
+      0.03152, 0.03147, 0.03141, 0.03139, 0.03124, 0.03117, 0.03118, 0.03125, 0.03137, 0.03154, 0.03174, 0.03197, 0.03222, 0.03249, 0.03279, 0.0331, 0.03342, 0.03375,
+      0.0341, 0.03445, 0.03479]
+      }
+    },
+    female: {
+      w: {
+        L: [0.3809, 0.3259, 0.3101, 0.2986, 0.2891, 0.281, 0.2737, 0.2671, 0.2609, 0.2551, 0.2497, 0.2446, 0.2397, 0.2349, 0.2304, 0.226, 0.2218, 0.2177,
+      0.2137, 0.2099, 0.2061, 0.2024, 0.1989, 0.1954, 0.1919, 0.1886, 0.1853, 0.1821, 0.1789, 0.1758, 0.1727, 0.1582, 0.1395, 0.1224, 0.1065, 0.0918,
+      0.0779, 0.0648, 0.0525, 0.0407, 0.0295, 0.0188, 0.0086, -0.0013, -0.0107, -0.0198, -0.0285, -0.0369, -0.045, -0.0529, -0.0605, -0.0678, -0.0749, -0.0818,
+      -0.0885, -0.095, -0.1012, -0.1039, -0.1292, -0.1507, -0.1698, -0.1873, -0.2022, -0.216, -0.2277, -0.2385, -0.2478, -0.2561, -0.2637, -0.2702, -0.2763, -0.2814,
+      -0.2862, -0.2903, -0.294],
+        M: [3.2322, 3.1957, 3.2104, 3.2315, 3.2558, 3.2821, 3.3099, 3.3388, 3.3687, 3.3995, 3.4314, 3.4643, 3.4983, 3.5333, 3.5693, 3.6063, 3.6438, 3.6818,
+      3.7201, 3.7584, 3.7968, 3.8352, 3.8735, 3.9116, 3.9495, 3.9872, 4.0247, 4.0618, 4.0987, 4.1353, 4.1716, 4.3476, 4.5793, 4.795, 4.9959, 5.1842,
+      5.3618, 5.5295, 5.6883, 5.8393, 5.9831, 6.1202, 6.2511, 6.3761, 6.4956, 6.6099, 6.7192, 6.8238, 6.9241, 7.0205, 7.1133, 7.2029, 7.2894, 7.3732,
+      7.4543, 7.533, 7.6094, 7.6416, 7.9534, 8.2259, 8.4769, 8.7207, 8.9462, 9.1722, 9.3861, 9.6038, 9.8124, 10.0196, 10.2324, 10.4372, 10.6481, 10.8521,
+      11.0633, 11.2684, 11.4741],
+        S: [0.14171, 0.14578, 0.14637, 0.14657, 0.14658, 0.14646, 0.14626, 0.146, 0.14569, 0.14534, 0.14498, 0.14459, 0.1442, 0.1438, 0.14339, 0.14299, 0.14258, 0.14218,
+      0.14177, 0.14138, 0.14098, 0.1406, 0.14021, 0.13984, 0.13947, 0.1391, 0.13875, 0.1384, 0.13805, 0.13771, 0.13738, 0.13583, 0.13392, 0.13228, 0.13087, 0.12966,
+      0.12861, 0.1277, 0.12691, 0.12622, 0.12561, 0.12507, 0.12459, 0.12417, 0.1238, 0.12346, 0.12317, 0.12291, 0.12268, 0.12248, 0.12231, 0.12217, 0.12205, 0.12196,
+      0.12188, 0.12183, 0.12179, 0.12178, 0.12181, 0.12199, 0.12222, 0.12247, 0.12267, 0.12283, 0.12294, 0.12299, 0.12303, 0.12305, 0.12309, 0.12315, 0.12324, 0.12335,
+      0.12351, 0.12369, 0.12389]
+      },
+      h: {
+        L: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+      1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+      1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+      1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+      1, 1, 1],
+        M: [49.1477, 49.3166, 49.4854, 49.6543, 49.8232, 49.9921, 50.1609, 50.3298, 50.4987, 50.6676, 50.8365, 51.0053, 51.1742, 51.3431, 51.512, 51.651, 51.7895, 51.9272,
+      52.0641, 52.2002, 52.3353, 52.4695, 52.6027, 52.7349, 52.8661, 52.9963, 53.1255, 53.2537, 53.3809, 53.5072, 53.6326, 54.2454, 55.0642, 55.8406, 56.5767, 57.2761,
+      57.9436, 58.5816, 59.1922, 59.7773, 60.3393, 60.8795, 61.3991, 61.8988, 62.3795, 62.8423, 63.2884, 63.7196, 64.137, 64.5422, 64.9366, 65.3214, 65.6978, 66.0668,
+      66.429, 66.785, 67.1355, 67.2842, 68.7732, 70.1463, 71.4656, 72.7788, 74.0049, 75.2297, 76.377, 77.5258, 78.6055, 79.6559, 80.7121, 81.708, 82.7116, 83.6595,
+      84.6154, 85.5184, 86.4008],
+        S: [0.0379, 0.03783, 0.03776, 0.0377, 0.03763, 0.03756, 0.03749, 0.03742, 0.03735, 0.03728, 0.03722, 0.03715, 0.03708, 0.03701, 0.03694, 0.0369, 0.03687, 0.03683,
+      0.0368, 0.03676, 0.03673, 0.03669, 0.03666, 0.03663, 0.0366, 0.03656, 0.03653, 0.0365, 0.03647, 0.03644, 0.03641, 0.03627, 0.03609, 0.03593, 0.03578, 0.03564,
+      0.03552, 0.0354, 0.0353, 0.0352, 0.03511, 0.03503, 0.03495, 0.03488, 0.03482, 0.03476, 0.03471, 0.03466, 0.03461, 0.03457, 0.03454, 0.03451, 0.03448, 0.03446,
+      0.03444, 0.03442, 0.03441, 0.03441, 0.0344, 0.03444, 0.03452, 0.03464, 0.03479, 0.03496, 0.03514, 0.03534, 0.03555, 0.03576, 0.03598, 0.0362, 0.03643, 0.03665,
+      0.03689, 0.03711, 0.03733]
+      }
+    }
+  };
+  function lmsAt(series, day) {
+    var d = Math.max(0, Math.min(LMS_DAYS[LMS_DAYS.length - 1], day));
+    var i = 0, j = LMS_DAYS.length - 1;
+    while (j - i > 1) {
+      var mid = (i + j) >> 1;
+      if (LMS_DAYS[mid] <= d) i = mid; else j = mid;
+    }
+    var span = LMS_DAYS[j] - LMS_DAYS[i];
+    var f = span > 0 ? (d - LMS_DAYS[i]) / span : 0;
+    return {
+      L: series.L[i] + (series.L[j] - series.L[i]) * f,
+      M: series.M[i] + (series.M[j] - series.M[i]) * f,
+      S: series.S[i] + (series.S[j] - series.S[i]) * f
+    };
   }
   function erf(x) {
     var s = x < 0 ? -1 : 1; x = Math.abs(x);
@@ -1493,11 +1632,11 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
     var y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x);
     return s * y;
   }
-  function percentileOf(v, p3, p50, p97) {
-    var z;
-    if (v <= p50) z = -1.8808 * (p50 - v) / Math.max(1e-6, p50 - p3);
-    else z = 1.8808 * (v - p50) / Math.max(1e-6, p97 - p50);
-    if (z > 3) z = 3; if (z < -3) z = -3;
+  function lmsPercentile(v, lms) {
+    if (!(v > 0) || !(lms.M > 0)) return 0;
+    var z = lms.L !== 0 ? (Math.pow(v / lms.M, lms.L) - 1) / (lms.L * lms.S) : Math.log(v / lms.M) / lms.S;
+    if (!isFinite(z)) return 0;
+    if (z > 4) z = 4; if (z < -4) z = -4;
     return 50 * (1 + erf(z / Math.SQRT2));
   }
   function zoneText(p) {
@@ -1515,20 +1654,20 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
   function renderGrowth() {
     var a = ageInfo();
     $('#growSex').textContent = (S.sex === 'female' ? '여아' : '남아') + ' · ' + (a.ok ? '생후 ' + a.months + '개월' : '생년월일 필요');
-    var g = GROWTH[S.sex];
-    var am = a.ok ? Math.max(0, Math.min(24, a.mf)) : 0;
+    var gs = LMS[S.sex] ? S.sex : 'male';
+    var ageD = a.ok ? Math.max(0, Math.min(730, a.days)) : 0;
     var rows = [];
     if (S.weight > 0) {
-      var w3 = interp(g.w.p3, am), w50 = interp(g.w.p50, am), w97 = interp(g.w.p97, am);
-      var pw = percentileOf(S.weight, w3, w50, w97);
+      var wl = lmsAt(LMS[gs].w, ageD);
+      var pw = lmsPercentile(S.weight, wl);
       rows.push('<div class="grow-line"><span class="k">몸무게</span><span class="v">' + S.weight.toFixed(1) + 'kg</span>' +
-        '<span class="p">' + zoneText(pw) + '<br>약 ' + Math.round(pw) + '백분위 · 50백분위 ' + w50.toFixed(1) + 'kg</span></div>');
+        '<span class="p">' + zoneText(pw) + '<br>약 ' + Math.round(pw) + '백분위 · 50백분위 ' + wl.M.toFixed(1) + 'kg</span></div>');
     }
     if (S.height > 0) {
-      var h3 = interp(g.h.p3, am), h50 = interp(g.h.p50, am), h97 = interp(g.h.p97, am);
-      var ph = percentileOf(S.height, h3, h50, h97);
-      rows.push('<div class="grow-line"><span class="k">키</span><span class="v">' + S.height.toFixed(1) + 'cm</span>' +
-        '<span class="p">' + zoneText(ph) + '<br>약 ' + Math.round(ph) + '백분위 · 50백분위 ' + h50.toFixed(1) + 'cm</span></div>');
+      var hl = lmsAt(LMS[gs].h, ageD);
+      var ph = lmsPercentile(S.height, hl);
+      rows.push('<div class="grow-line"><span class="k">키(누운 키)</span><span class="v">' + S.height.toFixed(1) + 'cm</span>' +
+        '<span class="p">' + zoneText(ph) + '<br>약 ' + Math.round(ph) + '백분위 · 50백분위 ' + hl.M.toFixed(1) + 'cm</span></div>');
     }
     if (!a.ok) rows.push('<div class="note">생년월일을 넣으면 개월수에 맞는 백분위를 계산해 드려요.</div>');
     $('#growRes').innerHTML = rows.join('');
@@ -1623,7 +1762,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
         { id: 'ipv1', n: '폴리오(IPV) 1차', w: '2개월' },
         { id: 'hib1', n: 'b형헤모필루스인플루엔자 1차', w: '2개월' },
         { id: 'pcv1', n: '폐렴구균 1차', w: '2개월' },
-        { id: 'rota1', n: '로타바이러스 1차', w: '2개월' }
+        { id: 'rota1', n: '로타바이러스 1차', w: '2개월 (14주 6일까지)' }
       ]
     },
     {
@@ -1642,8 +1781,9 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
         { id: 'ipv3', n: '폴리오 3차', w: '6개월' },
         { id: 'hib3', n: 'b형헤모필루스인플루엔자 3차', w: '6개월' },
         { id: 'pcv3', n: '폐렴구균 3차', w: '6개월' },
-        { id: 'rota3', n: '로타바이러스 3차 (백신에 따라)', w: '6개월' },
-        { id: 'flu1', n: '인플루엔자 1차 (첫 해 2회)', w: '6개월~' }
+        { id: 'rota3', n: '로타바이러스 3차 (백신에 따라)', w: '6개월 (8개월 0일까지)' },
+        { id: 'flu1', n: '인플루엔자 1차 (첫 해 2회)', w: '6개월~' },
+        { id: 'flu2', n: '인플루엔자 2차', w: '1차 4주 뒤' }
       ]
     },
     {
@@ -1653,12 +1793,11 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
         { id: 'hepa1', n: 'A형간염 1차', w: '12~23개월' },
         { id: 'jev1', n: '일본뇌염 1차', w: '12~23개월' },
         { id: 'pcv4', n: '폐렴구균 4차', w: '12~15개월' },
-        { id: 'hib4', n: 'b형헤모필루스인플루엔자 4차', w: '12~15개월' },
-        { id: 'flu2', n: '인플루엔자 2차', w: '첫 해 4주 뒤' }
+        { id: 'hib4', n: 'b형헤모필루스인플루엔자 4차', w: '12~15개월' }
       ]
     },
     { g: '15~18개월', items: [{ id: 'dtap4', n: 'DTaP 4차', w: '15~18개월' }] },
-    { g: '18~24개월', items: [{ id: 'hepa2', n: 'A형간염 2차', w: '6~12개월 뒤' }, { id: 'jev2', n: '일본뇌염 2차 (불활성화 1~2주 뒤 / 생백신 12개월 뒤)', w: '12~23개월' }] },
+    { g: '18~24개월', items: [{ id: 'hepa2', n: 'A형간염 2차', w: '6~12개월 뒤' }, { id: 'jev2', n: '일본뇌염 2차 (불활성화 1~2주 뒤·3차 1년 뒤 / 생백신 12개월 뒤)', w: '12~23개월' }] },
     {
       g: '영유아 건강검진', items: [
         { id: 'chk1', n: '1차 건강검진', w: '출생~35일' },
